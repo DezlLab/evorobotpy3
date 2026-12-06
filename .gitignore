@@ -1,0 +1,10 @@
+/env
+
+evorobotpy3.egg-info/
+
+/lib/build
+/lib/net*.so
+/bin/net*.so
+/lib/net.cpp
+
+__pycache__/
