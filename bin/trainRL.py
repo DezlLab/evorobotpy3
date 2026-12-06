@@ -13,8 +13,8 @@ import argparse
 import sys
 import os
 import configparser
-import evorobotpy_envs
-from evorobotpy_envs import *
+import erpy_bullet
+from erpy_bullet import *
 
 def readConfig(filename):
     environment = None

@@ -1,10 +1,10 @@
 #evorobotpy2 custom version (include self.angle_to_target)
-from robot_bases import XmlBasedRobot, MJCFBasedRobot, URDFBasedRobot
+from .robot_bases import XmlBasedRobot, MJCFBasedRobot, URDFBasedRobot
 import numpy as np
 import pybullet
 import os
 import pybullet_data
-from robot_bases import BodyPart
+from .robot_bases import BodyPart
 
 
 class WalkerBase(MJCFBasedRobot):

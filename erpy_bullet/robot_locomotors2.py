@@ -1,12 +1,12 @@
 #evorobotpy2 version customized for evolutionary strategies
 #include the calculation of the self.angle_to_target variable (user for the humanoid)
 #reduced variation of the initial humanoid posture to avoid the compenetration of body parts
-from robot_bases import XmlBasedRobot, MJCFBasedRobot, URDFBasedRobot
+from .robot_bases import XmlBasedRobot, MJCFBasedRobot, URDFBasedRobot
 import numpy as np
 import pybullet
 import os
 import pybullet_data
-from robot_bases import BodyPart
+from .robot_bases import BodyPart
 
 
 class WalkerBase(MJCFBasedRobot):

@@ -1,4 +1,4 @@
-from robot_bases import MJCFBasedRobot
+from .robot_bases import MJCFBasedRobot
 import numpy as np
 
 

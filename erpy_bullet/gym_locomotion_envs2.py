@@ -3,7 +3,7 @@ from .scene_stadium import SinglePlayerStadiumScene
 from .env_bases import MJCFBaseBulletEnv
 import numpy as np
 import pybullet
-from robot_locomotors2 import Hopper, Walker2D, HalfCheetah, Ant, Humanoid, HumanoidFlagrun, HumanoidFlagrunHarder, HalfCheetahSwarm, AntSwarm
+from .robot_locomotors2 import Hopper, Walker2D, HalfCheetah, Ant, Humanoid, HumanoidFlagrun, HumanoidFlagrunHarder, HalfCheetahSwarm, AntSwarm
 from typing import TYPE_CHECKING, List, Optional
 from .env_multiagent_bases import MJCFMultiAgentBaseBulletEnv
 import math
@@ -28,7 +28,7 @@ class WalkerBaseBulletEnv(MJCFBaseBulletEnv):
                                                   frame_skip=4)
     return self.stadium_scene
 
-  def reset(self, seed=None):
+  def reset(self, seed=None, options=None):
     if (self.stateId >= 0):
       #print("restoreState self.stateId:",self.stateId)
       self._p.restoreState(self.stateId)
@@ -509,7 +509,7 @@ class HalfCheetahSwarmBulletEnv(MJCFMultiAgentBaseBulletEnv):
   def _isDone(self):
     return False
     
-  def reset(self, seed=None):
+  def reset(self, seed=None, options=None):
     if (self.stateId >= 0):
       #print("restoreState self.stateId:",self.stateId)
       self._p.restoreState(self.stateId)
@@ -623,7 +623,7 @@ class AntSwarmBulletEnv(MJCFMultiAgentBaseBulletEnv):
   def _isDone(self):
     return False
     
-  def reset(self, seed=None):
+  def reset(self, seed=None, options=None):
     if (self.stateId >= 0):
       #print("restoreState self.stateId:",self.stateId)
       self._p.restoreState(self.stateId)

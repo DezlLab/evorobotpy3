@@ -2,7 +2,7 @@ from .scene_stadium import SinglePlayerStadiumScene
 from .env_bases import MJCFBaseBulletEnv
 import numpy as np
 import pybullet
-from robot_locomotors import Hopper, Walker2D, HalfCheetah, Ant, Humanoid, HumanoidFlagrun, HumanoidFlagrunHarder
+from .robot_locomotors import Hopper, Walker2D, HalfCheetah, Ant, Humanoid, HumanoidFlagrun, HumanoidFlagrunHarder
 from typing import TYPE_CHECKING, List, Optional
 
 
@@ -25,7 +25,7 @@ class WalkerBaseBulletEnv(MJCFBaseBulletEnv):
     return self.stadium_scene
 
 
-  def reset(self, seed=None):
+  def reset(self, seed=None, options=None):
     if (self.stateId >= 0):
       #print("restoreState self.stateId:",self.stateId)
       self._p.restoreState(self.stateId)

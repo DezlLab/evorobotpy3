@@ -21,8 +21,8 @@ import os
 import subprocess
 import stat
 from utils import str2bool
-import evorobotpy_envs
-from evorobotpy_envs import *
+import erpy_bullet
+from erpy_bullet import *
 
 environment = None                      # the problem 
 algoname = "OpenAI-ES"                  # evolutionary algorithm

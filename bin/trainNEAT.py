@@ -14,8 +14,8 @@ import sys
 import os
 import argparse
 import configparser
-import evorobotpy_envs
-from evorobotpy_envs import *
+import erpy_bullet
+from erpy_bullet import *
 import multiprocessing
 
 # Wrapper of the NEAT algorithm from Stanley and Miikkulainen (2002). The code calls functions
