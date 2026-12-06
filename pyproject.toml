@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evorobotpy3"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = ["gymnasium", "pybullet", "numpy", "pygame", "opencv-python"]
+
+[project.optional-dependencies]
+rl = ["stable-baselines3", "torch"]
+
+[tool.setuptools]
+packages = ["erpy_bullet"]
