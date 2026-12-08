@@ -6,7 +6,7 @@
 
 import gymnasium as gym
 import pybullet
-import pybullet_envs
+import erpy_bullet
 from stable_baselines3 import A2C, DDPG, DQN, PPO, SAC, TD3
 import numpy as np
 import argparse

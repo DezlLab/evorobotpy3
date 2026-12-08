@@ -7,7 +7,7 @@
 
 import gymnasium as gym
 import pybullet
-import pybullet_envs
+import erpy_bullet
 import neat
 import numpy as np
 import sys

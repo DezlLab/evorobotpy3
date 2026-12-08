@@ -183,7 +183,7 @@ def main(argv):
         import gymnasium as gym
         from gymnasium import spaces
         import pybullet
-        import pybullet_envs
+        import erpy_bullet
         try:
             env = gym.make(environment, render_mode=render_mode, options=optdict)
         except:
