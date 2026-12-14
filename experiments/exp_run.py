@@ -23,6 +23,9 @@ for v in V:
                 expFilePath = expFilePath.replace("@S", str(s))
                 expFilePath = expFilePath.replace("@R", str(r))
                 expFilePath = expFilePath.replace("@L", str(l))
+                if os.path.exists(expFilePath):
+                    print("[ skip ] already exists")
+                    break
                 os.mkdir(expFilePath)
 
                 expFileTxt = metaFile.replace("@V", str(v))
@@ -46,7 +49,7 @@ for v in V:
                 _out = os.path.basename(expFilePath)                 # -o
                 _log = os.path.join(expFilePath, "log.txt")          # console -> log
 
-                print(f"[run ] {_out}  -> {_log}")
+                print(f"[ run ] {_out}  -> {_log}")
                 with open(_log, "w") as _logf:
                     _proc = subprocess.run(
                         [sys.executable, _es_py, "-f", _ini, "-o", _out, "-w", "6"],
