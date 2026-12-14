@@ -2,7 +2,7 @@ import os
 import sys
 import subprocess
 
-V = [0, 5] ##version of ant sim
+V = [0] ##version of ant sim
 
 S = [15, 25, 35] ##sample sizes specific for w 6 workers (5 active)
 
@@ -48,7 +48,7 @@ for v in V:
 
                 print(f"[run ] {_out}  -> {_log}")
                 with open(_log, "w") as _logf:
-                    subprocess.run(
+                    _proc = subprocess.run(
                         [sys.executable, _es_py, "-f", _ini, "-o", _out, "-w", "6"],
                         cwd=_runs, stdout=_logf, stderr=subprocess.STDOUT,
                     )

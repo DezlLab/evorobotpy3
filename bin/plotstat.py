@@ -45,7 +45,11 @@ if len(sys.argv) == 1:
                 #statl = len(stat[0])
                 #statsum = np.zeros((6,statl))
             col = np.random.uniform(low=0.0, high=1.0, size=3)
-            plt.plot(stat[0],stat[2],label=f, linewidth=1,  color=col)
+
+            gfit = stat[2].astype(float).copy()
+            gfit[gfit <= -1e6] = np.nan                  # hide gen-1 -99999999 important for -w n branch
+            plt.plot(stat[0], gfit, label=f, linewidth=1, color=col)
+
             #statsum = statsum + stat
             #statavesum += 1
             statsumn = statsumn + 1
@@ -61,13 +65,14 @@ if len(sys.argv) == 1:
 else:
     if len(sys.argv) == 2:
         stat = np.load(sys.argv[1])
-        size = np.shape(stat)
         newsize = (int(size[0] / 6), 6)
         stat = np.resize(stat, newsize)
-        stat = np.transpose(stat)
+        #stat = np.transpose(stat.reshape(-1, 6))
+        fit  = stat[1].astype(float).copy();  fit[fit  <= -1e6] = np.nan
+        gfit = stat[2].astype(float).copy();  gfit[gfit <= -1e6] = np.nan
         plt.title(sys.argv[1])
-        plt.plot(stat[0],stat[1],label='fit', linewidth=1,  color='r')
-        plt.plot(stat[0],stat[2],label='gfit', linewidth=1,  color='b')
+        plt.plot(stat[0], fit,  label='fit',  linewidth=1, color='r')
+        plt.plot(stat[0], gfit, label='gfit', linewidth=1, color='b')
         plt.legend()
         plt.show()
 
