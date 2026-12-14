@@ -10,7 +10,8 @@ sudo apt-get install -y software-properties-common
 sudo add-apt-repository -y ppa:deadsnakes/ppa
 sudo apt-get update
 sudo apt-get install -y python3.11 python3.11-venv python3.11-dev \
-    gcc g++ libgsl-dev swig
+    gcc g++ libgsl-dev swig \
+    libopenmpi-dev openmpi-bin
 
 echo "setup.sh :: venv"
 python3.11 -m venv env
