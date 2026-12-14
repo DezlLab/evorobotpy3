@@ -2,7 +2,7 @@ import os
 import sys
 import subprocess
 
-V = [0] ##version of ant sim
+V = [0, 5] ##version of ant sim
 
 S = [15, 25, 35] ##sample sizes specific for w 6 workers (5 active)
 
