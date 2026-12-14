@@ -27,7 +27,9 @@ class FORK():
         """
         global comm, rank
         if n<=1:
-          return "child", comm, rank
+            # no workers requested: still return a usable (singleton) comm/rank
+            from mpi4py import MPI
+            return "child", MPI.COMM_WORLD, MPI.COMM_WORLD.Get_rank()
         if os.getenv("IN_MPI") is None:
            env = os.environ.copy()
            env.update(
@@ -37,10 +39,12 @@ class FORK():
            )
            print( ["mpirun", "-np  ", str(n), sys.executable] + sys.argv)
            subprocess.check_call(["mpirun", "-np", str(n), sys.executable] +['-u']+ sys.argv, env=env)
-           return "parent", comm, rank
+           return "parent", None, None
         else:
-           #global nworkers, rank
-           nworkers = comm.Get_size()
-           rank = comm.Get_rank()
-           return "child", comm, rank
+            # child: only now do we import mpi4py and join the launcher's COMM_WORLD
+            from mpi4py import MPI
+            comm = MPI.COMM_WORLD
+            nworkers = comm.Get_size()
+            rank = comm.Get_rank()
+            return "child", comm, rank
 
