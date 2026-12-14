@@ -8,12 +8,7 @@ import configparser
 import sys
 import os
 import subprocess
-from mpi4py import MPI
 import stat
-
-### MPI related code
-comm = MPI.COMM_WORLD
-rank = comm.Get_rank()
 
 class FORK():
 
